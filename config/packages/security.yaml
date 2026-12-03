@@ -17,7 +17,6 @@ security:
             pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
             security: false
         main:
-<<<<<<< ours
             stateless: true
             provider: app_user_provider
             json_login:
@@ -28,36 +27,11 @@ security:
             jwt: ~
             custom_authenticators:
                 - App\Security\Authenticator\ResetPasswordTokenAuthenticator
-=======
-            lazy: true
-            provider: users_in_memory
-            user_checker_on_refresh: true
-
-            # Activate different ways to authenticate:
-            # https://symfony.com/doc/current/security.html#the-firewall
-
-            # https://symfony.com/doc/current/security/impersonating_user.html
-            # switch_user: true
->>>>>>> theirs
 
     # Note: Only the *first* matching rule is applied
     access_control:
         # - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
-<<<<<<< ours
 
     access_decision_manager:
         strategy: unanimous
-
-when@test:
-    security:
-        password_hashers:
-            # Password hashers are resource-intensive by design to ensure security.
-            # In tests, it's safe to reduce their cost to improve performance.
-            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
-                algorithm: auto
-                cost: 4 # Lowest possible value for bcrypt
-                time_cost: 3 # Lowest possible value for argon
-                memory_cost: 10 # Lowest possible value for argon
-=======
->>>>>>> theirs
