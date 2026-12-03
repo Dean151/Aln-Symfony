@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 security:
     # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
     password_hashers:
@@ -13,9 +14,10 @@ security:
     firewalls:
         dev:
             # Ensure dev tools and static assets are always allowed
-            pattern: ^/(_profiler|_wdt|assets|build)/
+            pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
             security: false
         main:
+<<<<<<< ours
             stateless: true
             provider: app_user_provider
             json_login:
@@ -26,11 +28,23 @@ security:
             jwt: ~
             custom_authenticators:
                 - App\Security\Authenticator\ResetPasswordTokenAuthenticator
+=======
+            lazy: true
+            provider: users_in_memory
+            user_checker_on_refresh: true
+
+            # Activate different ways to authenticate:
+            # https://symfony.com/doc/current/security.html#the-firewall
+
+            # https://symfony.com/doc/current/security/impersonating_user.html
+            # switch_user: true
+>>>>>>> theirs
 
     # Note: Only the *first* matching rule is applied
     access_control:
         # - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
+<<<<<<< ours
 
     access_decision_manager:
         strategy: unanimous
@@ -45,3 +59,5 @@ when@test:
                 cost: 4 # Lowest possible value for bcrypt
                 time_cost: 3 # Lowest possible value for argon
                 memory_cost: 10 # Lowest possible value for argon
+=======
+>>>>>>> theirs
