@@ -1,8 +1,5 @@
-framework:
-    cache:
-        pools:
-            app.cache:
-                adapter: cache.app
-            # Written by the socket daemon, read by /healthz
-            heartbeat.cache:
-                adapter: cache.app
+# yaml-language-server: $schema=../schema.json
+cache:
+    pools:
+        # Written by the socket daemon, read by /healthz
+        heartbeat.cache: null

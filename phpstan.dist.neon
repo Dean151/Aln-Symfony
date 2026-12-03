@@ -7,7 +7,3 @@ parameters:
         - src/
     symfony:
         containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml
-    ignoreErrors:
-        -
-            identifier: method.unused
-            path: src/Kernel.php

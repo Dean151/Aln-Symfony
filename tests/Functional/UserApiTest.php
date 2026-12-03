@@ -6,7 +6,7 @@ namespace App\Tests\Functional;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasher;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 use Zenstruck\Foundry\Test\Factories;
@@ -101,8 +101,8 @@ final class UserApiTest extends AuthenticatedApiTestCase
         return $client->request('PATCH', "/user/{$userId}", $this->getOptions($authenticatedAs, 'application/merge-patch+json')->setJson($json)->toArray());
     }
 
-    private function getPasswordHasher(): UserPasswordHasher
+    private function getPasswordHasher(): UserPasswordHasherInterface
     {
-        return self::getContainer()->get(UserPasswordHasher::class);
+        return self::getContainer()->get(UserPasswordHasherInterface::class);
     }
 }

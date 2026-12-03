@@ -6,6 +6,7 @@ namespace App\Socket;
 
 use Psr\Cache\CacheItemPoolInterface;
 use Psr\Clock\ClockInterface;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 
 /**
  * Shared between the socket daemon and the web app / deploy scripts.
@@ -24,6 +25,7 @@ final class SocketHeartbeat
     private const RESTART_KEY = 'socket_restart_requested_at';
 
     public function __construct(
+        #[Target('heartbeat.cache')]
         private readonly CacheItemPoolInterface $heartbeatCache,
         private readonly ClockInterface $clock,
     ) {

@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 doctrine:
     dbal:
         url: '%env(resolve:DATABASE_URL)%'
@@ -14,14 +15,10 @@ doctrine:
         naming_strategy: doctrine.orm.naming_strategy.underscore
         identity_generation_preferences:
             Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
-        auto_mapping: true
         mappings:
             App:
-                type: attribute
-                is_bundle: false
                 dir: '%kernel.project_dir%/src/Entity'
                 prefix: 'App\Entity'
-                alias: App
 
 when@test:
     doctrine:
@@ -33,16 +30,12 @@ when@prod:
     doctrine:
         orm:
             query_cache_driver:
-                type: pool
                 pool: doctrine.system_cache_pool
             result_cache_driver:
-                type: pool
                 pool: doctrine.result_cache_pool
 
-    framework:
-        cache:
-            pools:
-                doctrine.result_cache_pool:
-                    adapter: cache.app
-                doctrine.system_cache_pool:
-                    adapter: cache.system
+    cache:
+        pools:
+            doctrine.result_cache_pool: null
+            doctrine.system_cache_pool:
+                adapter: cache.system
